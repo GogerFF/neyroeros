@@ -42,7 +42,7 @@
 .density-controls>span{color:var(--muted);font-size:.75rem;margin-right:.5rem}
 .density-controls button{font-size:.7rem;padding:.55rem .75rem}
 .density-controls [aria-pressed=true]{border-color:var(--accent);color:var(--accent);background:#d9ff5b0a}
-.gallery-density[data-density=comfortable]>.masonry{columns:280px 4}
+.gallery-density[data-density=comfortable]>.masonry{columns:320px 4}
 .gallery-density[data-density=compact]>.masonry{columns:180px 7;column-gap:.7rem}
 .gallery-density[data-density=compact] .card{margin-bottom:.7rem}
 .gallery-density[data-density=compact] .card-body{padding:.7rem}
