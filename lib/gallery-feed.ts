@@ -79,12 +79,15 @@ const rankedIds = unstable_cache(
     const hours72 = new Date(now.getTime() - 72 * 60 * 60 * 1000);
     const rows = await db.artwork.findMany({
       where: publishedWhere,
-      include: {
-        asset: true,
-        category: true,
+      // Ranking only needs these fields. Asset/category and card data are fetched
+      // once, below, for the at most 48 IDs that survive ranking.
+      select: {
+        id: true,
+        publishedAt: true,
+        viewCount: true,
         author: {
           select: {
-            id: true, displayName: true, handle: true, createdAt: true,
+            createdAt: true,
             _count: { select: { artworks: { where: publishedWhere } } },
           },
         },
@@ -95,7 +98,7 @@ const rankedIds = unstable_cache(
       orderBy: { publishedAt: "desc" },
       take: CANDIDATE_LIMIT,
     });
-    return rankFeedIds(kind, rows as FeedCandidate[], now);
+    return rankFeedIds(kind, rows, now);
   },
   ["gallery-feed"],
   { revalidate: FEED_CACHE_SECONDS, tags: [FEED_CACHE_TAG] },
