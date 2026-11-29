@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { db } from "@/lib/db";
-import { discoveryPublished } from "@/lib/flow";
+import { discoveryPublished } from "@/lib/discovery";
 import { breadcrumbSchema } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
@@ -13,9 +13,9 @@ export const metadata: Metadata = {
 };
 
 export default async function TagsIndex() {
-  // Same single-GROUP-BY pattern as /universe: the previous `_count` + `orderBy`
-  // on the relation count compiled to a correlated COUNT(*) per tag and blocked
-  // the single Passenger worker on a populated DB.
+  // Single-GROUP-BY pattern: the previous `_count` + `orderBy` on the relation
+  // count compiled to a correlated COUNT(*) per tag and blocked the single
+  // Passenger worker on a populated DB.
   const groups = await db.artworkTag.groupBy({
     by: ["tagId"],
     where: { artwork: discoveryPublished },
