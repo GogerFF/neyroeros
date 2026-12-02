@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Send, ArrowUpRight } from "lucide-react";
 import { cookies } from "next/headers";
 import { Cormorant, Oswald } from "next/font/google";
 import "./globals.css";
@@ -56,6 +57,6 @@ export default async function Layout({ children }: { children: React.ReactNode }
         <Header/>
     <main>{children}</main>
     <ScrollTopButton/>
-    <footer><b>NEYROEROS</b><p>{m.footer}</p><p className="footer-disclaimer">{m.footerDisclaimer}</p><small>© 2026 · <Link href="/rules" style={{ color: "inherit" }}>{m.footerRules}</Link> · <Link href="/takedown" style={{ color: "inherit" }}>{m.footerTakedown}</Link> · <Link href="/about" style={{ color: "inherit" }}>{m.footerAbout}</Link> · <Link href="/donate" style={{ color: "var(--accent)" }}>{m.donate}</Link></small></footer>
+    <footer><b>NEYROEROS</b><p>{m.footer}</p><p className="footer-disclaimer">{m.footerDisclaimer}</p><a className="tg-promo" href="https://t.me/+DE_ucSKN-mc3YmYy" target="_blank" rel="noopener noreferrer"><span className="tg-promo-icon" aria-hidden="true"><Send size={16}/></span><span className="tg-promo-copy"><strong>NeyroNimfo</strong><small>{m.tgNote}</small></span><span className="tg-promo-cta">{m.tgCta}<ArrowUpRight size={13}/></span></a><small>© 2026 · <Link href="/rules" style={{ color: "inherit" }}>{m.footerRules}</Link> · <Link href="/takedown" style={{ color: "inherit" }}>{m.footerTakedown}</Link> · <Link href="/about" style={{ color: "inherit" }}>{m.footerAbout}</Link> · <Link href="/donate" style={{ color: "var(--accent)" }}>{m.donate}</Link></small></footer>
   </body></html>;
 }
