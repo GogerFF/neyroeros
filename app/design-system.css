@@ -45,3 +45,11 @@ body > header nav a, .header-actions > a, .header-actions button, .mobile-menu-b
 .tg-promo-cta{margin-left:auto;display:inline-flex;align-items:center;gap:.35rem;color:var(--accent);font-family:var(--font-display-caps-family);text-transform:uppercase;letter-spacing:.08em;font-size:.72rem;font-weight:600;white-space:nowrap}
 @media(max-width:520px){.tg-promo{flex-wrap:wrap;gap:.7rem}.tg-promo-cta{margin-left:0}}
 @media (prefers-reduced-motion: reduce) { .tg-promo:hover { transform: none; } }
+
+/* Donations: YooMoney card, header + artwork links */
+.donate-yoomoney-card{border-color:color-mix(in srgb,var(--accent) 45%,var(--line));background:color-mix(in srgb,var(--accent) 6%,var(--panel))}
+.donate-note{color:var(--muted);font-size:.88rem;line-height:1.55;margin:0}
+.donate-yoomoney{width:fit-content;font-weight:700}
+.header-donate{display:inline-flex;align-items:center;gap:.4rem;white-space:nowrap}
+.art-donate{display:inline-flex;align-items:center;gap:.45rem;font-size:.85rem}
+@media(max-width:800px){.header-donate{display:none}}

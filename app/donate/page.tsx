@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { getLocale } from "@/lib/i18n-server";
 import { CopyWalletButton } from "@/components/copy-wallet-button";
-import { DONATE_TEXT, DONATE_WALLET } from "@/lib/donate";
+import { DONATE_TEXT, DONATE_WALLET, DONATE_YOOMONEY } from "@/lib/donate";
 
 export const dynamic = "force-dynamic";
 
@@ -21,6 +21,10 @@ export default async function DonatePage() {
     <span className="eyebrow">{m.eyebrow}</span>
     <h1>{m.title}</h1>
     <p className="lead">{m.lead}</p>
+    <div className="panel donate-card donate-yoomoney-card">
+      <p className="donate-note">{m.yoomoneyLabel}</p>
+      <a className="button donate-yoomoney" href={DONATE_YOOMONEY} target="_blank" rel="noopener noreferrer">{m.yoomoneyCta} ↗</a>
+    </div>
     <div className="panel donate-card">
       <div className="donate-row"><span>{m.network}</span><b>{m.networkValue}</b></div>
       <div className="donate-row"><span>{m.token}</span><b>{m.tokenValue}</b></div>
